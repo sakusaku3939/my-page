@@ -102,12 +102,13 @@ const Index = () => {
       ?? [];
   const hasInstallTargets = skills === null || skills.length === 0 || selected.length > 0;
   const installOptions = excludedSkills.map((name) => ` --exclude ${name}`).join("");
+  const installerPath = platform === "windows" ? '"$HOME\\install.ps1"' : "~/install.sh";
   const runInstaller = platform === "windows"
-    ? "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1"
-    : "sh install.sh";
+    ? `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ${installerPath}`
+    : `sh ${installerPath}`;
   const downloadInstaller = platform === "windows"
-    ? `Invoke-WebRequest -Uri ${WINDOWS_INSTALLER_URL} -OutFile install.ps1`
-    : `curl -fsSL ${INSTALLER_URL} -o install.sh`;
+    ? `Invoke-WebRequest -Uri ${WINDOWS_INSTALLER_URL} -OutFile ${installerPath}`
+    : `curl -fsSL ${INSTALLER_URL} -o ${installerPath}`;
   const installCommand = hasInstallTargets
     ? `${downloadInstaller}\n${runInstaller}${installOptions}`
     : "インストール対象のスキルを選択してください";
@@ -191,7 +192,7 @@ const Index = () => {
           </div>
 
           <h2 className={common.h2}>CLI</h2>
-          <p className={index.note}>インストール時に保存した install.ps1 または install.sh があるフォルダーで実行します。</p>
+          <p className={index.note}>ホームディレクトリに保存したインストーラーを、どのフォルダーからでも実行できます。</p>
           {platform === "windows" && (
             <p className={index.note}>更新前にClaude CodeとCodexを終了してください。</p>
           )}
