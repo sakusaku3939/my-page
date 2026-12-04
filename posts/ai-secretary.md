@@ -21,9 +21,9 @@ Slackにすると便利なこと
 
 # 仕組み
 Slackからの依頼はキューに入り、自宅のMac miniで動くワーカーが受け取ります。Mac mini上でClaude CodeやCodexを起動して作業し、結果を依頼元のスレッドに返します。
-定期タスクでは、AI秘書がSlackで自分自身をメンションして次の作業を依頼し、次の作業を自律的で進めることができます。GitHub Actionsを利用して指定の時間にメッセージを送っています。
+定期タスクでは、AI秘書がSlackで自分自身をメンションして次の作業を依頼し、次の作業を自律的で進めることができます。基本的にはGitHub Actionsを利用して指定の時間にメッセージを送ります。
 
-![](/public/posts/ai-secretary/slack-thread.png)
+# two-row 60.14 /posts/ai-secretary/slack-thread.png /posts/ai-secretary/slack-thread2.png
 # br-24px
 
 LLMは料金体系や性能の勢力図がすぐに変わるため、使うモデルを後から差し替えられるようにしました。Claude CodeとCodex CLIでは出力形式やセッションの継続方法が異なるため、LLMアダプタという層で各CLIの出力を共通のイベントに変換し、AIエージェント本体からはその違いが見えないようにしています。使うLLMは、Slackで「fableで」「gpt6で」と一言頼むだけで切り替えられます。
