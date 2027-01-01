@@ -1,7 +1,28 @@
+/* 画面が低いときは余白(spacer)を縮めて、スクロールなしで1画面に収める */
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+/* flex-grow は「最大 - 最小」の比にして、各余白が同じ割合で伸びるようにする */
+.spacerTop {
+    flex: 72 0 8px;
+    max-height: 80px;
+}
+
+.spacerMiddle {
+    flex: 64 0 0;
+    max-height: 64px;
+}
+
+.spacerBottom {
+    flex: 56 0 16px;
+    max-height: 72px;
+}
+
 .header {
     font-family: 'Noto Sans JP', sans-serif;
-    padding-top: 80px;
-    padding-bottom: 64px;
 }
 
 .title {
@@ -133,9 +154,14 @@
 
 
 @media screen and (max-width: 500px) {
-    .header {
-        padding-top: 64px;
-        padding-bottom: 48px;
+    .spacerTop {
+        flex: 56 0 8px;
+        max-height: 64px;
+    }
+
+    .spacerMiddle {
+        flex: 48 0 0;
+        max-height: 48px;
     }
 
     .title {
