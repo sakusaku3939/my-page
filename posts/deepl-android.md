@@ -1,7 +1,7 @@
 ---
 title: DA Translator
 tag: Android, Kotlin, OSS
-overview: Android向けのDeepL翻訳の非公式OSSアプリ
+overview: Android向けの非公式DeepL翻訳アプリ
 date: 2020.8.1
 home_order: 2
 #pinned: true
